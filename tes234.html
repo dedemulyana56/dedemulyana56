@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ujian Online SD - Admin Panel</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #f72585;
+            --success-color: #06ffa5;
+            --warning-color: #ffbe0b;
+            --info-color: #00b4d8;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --font-family: 'Fredoka', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+        
+        .header {
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            height: 50px;
+            width: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .app-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .app-subtitle {
+            font-size: 14px;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        .sidebar {
+            background-color: white;
+            min-height: calc(100vh - 70px);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            padding: 20px 0;
+        }
+        
+        .sidebar .nav-link {
+            color: var(--dark-color);
+            padding: 12px 20px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar .nav-link:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .sidebar .nav-link.active {
+            background-color: rgba(67, 97, 238, 0.15);
+            border-left: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+            padding: 15px 20px;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-success {
+            background-color: #06ffa5;
+            color: var(--dark-color);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table thead th {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+            border-color: var(--primary-color);
+        }
+        
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .login-logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .subject-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .question-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-type {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .pg-type {
+            background-color: rgba(0, 180, 216, 0.2);
+            color: var(--info-color);
+        }
+        
+        .essay-type {
+            background-color: rgba(247, 37, 133, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .token-display {
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        
+        .session-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .session-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: rgba(6, 255, 165, 0.2);
+            color: #06ffa5;
+        }
+        
+        .status-inactive {
+            background-color: rgba(255, 190, 11, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .status-completed {
+            background-color: rgba(67, 97, 238, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .score-excellent {
+            background: linear-gradient(135deg, #06ffa5, #00b4d8);
+            color: white;
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #ffbe0b, #fb8500);
+            color: white;
+        }
+        
+        .score-average {
+            background: linear-gradient(135deg, #f72585, #b5179e);
+            color: white;
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: white;
+        }
+        
+        .floating-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-button:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .nav-tabs .nav-link {
+            border-radius: 10px 10px 0 0;
+            border: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        
+        .toast {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                position: fixed;
+                left: -250px;
+                top: 70px;
+                width: 250px;
+                height: calc(100vh - 70px);
+                z-index: 999;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Sistem Ujian Online SD</h3>
+                <p>Panel Administrator</p>
+            </div>
+            <div class="login-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="username" placeholder="Masukkan username" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" class="form-control" id="password" placeholder="Masukkan password" required>
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Demo: admin / admin123</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-md-6 d-flex align-items-center">
+                        <button class="btn btn-sm mobile-menu-btn me-3" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="logo-container">
+                            <div class="logo">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <h1 class="app-title">Sistem Ujian Online SD</h1>
+                                <p class="app-subtitle">Tut Wuri Handayani</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <div class="dropdown">
+                            <button class="btn btn-light dropdown-toggle" type="button" id="adminDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle me-2"></i>Admin
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2"></i>Pengaturan</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-question-circle me-2"></i>Bantuan</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Keluar</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar" id="sidebar">
+                    <div class="position-sticky">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" data-page="dashboard">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="students">
+                                    <i class="fas fa-users"></i>
+                                    <span>Data Siswa</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="questions">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Bank Soal</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="sessions">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Sesi Ujian</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="results">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Hasil Ujian</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="reports">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Laporan</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-page="tokens">
+                                    <i class="fas fa-key"></i>
+                                    <span>Token Akses</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                
+                <!-- Main Content -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 content">
+                    <!-- Dashboard Page -->
+                    <div id="dashboardPage" class="page-content">
+                        <h2 class="mb-4">Dashboard</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-3 mb-4">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon" style="background-color: rgba(67, 97, 238, 0.2); color: var(--primary-color);">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5>Total Siswa</h5>
+                                    <h3 id="totalStudents">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-4">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon" style="background-color: rgba(247, 37, 133, 0.2); color: var(--accent-color);">
+                                        <i class="fas fa-question-circle"></i>
+                                    </div>
+                                    <h5>Total Soal</h5>
+                                    <h3 id="totalQuestions">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-4">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon" style="background-color: rgba(6, 255, 165, 0.2); color: #06ffa5;">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <h5>Sesi Aktif</h5>
+                                    <h3 id="activeSessions">0</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-4">
+                                <div class="dashboard-card">
+                                    <div class="dashboard-icon" style="background-color: rgba(255, 190, 11, 0.2); color: var(--warning-color);">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <h5>Ujian Selesai</h5>
+                                    <h3 id="completedExams">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Sesi Ujian Terkini</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="recentSessions">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Mata Pelajaran</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="subjectList">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Students Page -->
+                    <div id="studentsPage" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Data Siswa</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                                <i class="fas fa-plus-circle me-2"></i>Tambah Siswa
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                            <input type="text" class="form-control" id="searchStudent" placeholder="Cari nama atau NIS...">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="filterClass">
+                                            <option value="">Semua Kelas</option>
+                                            <option value="1">Kelas 1</option>
+                                            <option value="2">Kelas 2</option>
+                                            <option value="3">Kelas 3</option>
+                                            <option value="4">Kelas 4</option>
+                                            <option value="5">Kelas 5</option>
+                                            <option value="6">Kelas 6</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-success w-100" id="exportStudents">
+                                            <i class="fas fa-file-excel me-2"></i>Export Excel
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Nama</th>
+                                                <th>NIS</th>
+                                                <th>Kelas</th>
+                                                <th>Token</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="studentsTable">
+                                            <!-- Will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Questions Page -->
+                    <div id="questionsPage" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Bank Soal</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addQuestionModal">
+                                <i class="fas fa-plus-circle me-2"></i>Tambah Soal
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <ul class="nav nav-tabs" id="subjectTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="agama-tab" data-bs-toggle="tab" data-bs-target="#agama" type="button" role="tab">Agama dan Budi Pekerti</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pkn-tab" data-bs-toggle="tab" data-bs-target="#pkn" type="button" role="tab">PKN</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="indonesia-tab" data-bs-toggle="tab" data-bs-target="#indonesia" type="button" role="tab">Bahasa Indonesia</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="matematika-tab" data-bs-toggle="tab" data-bs-target="#matematika" type="button" role="tab">Matematika</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="ipas-tab" data-bs-toggle="tab" data-bs-target="#ipas" type="button" role="tab">IPAS</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="inggris-tab" data-bs-toggle="tab" data-bs-target="#inggris" type="button" role="tab">Bahasa Inggris</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="seni-tab" data-bs-toggle="tab" data-bs-target="#seni" type="button" role="tab">Seni Budaya</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pjok-tab" data-bs-toggle="tab" data-bs-target="#pjok" type="button" role="tab">PJOK</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="sunda-tab" data-bs-toggle="tab" data-bs-target="#sunda" type="button" role="tab">Bahasa Sunda</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="subjectTabContent">
+                                    <div class="tab-pane fade show active" id="agama" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="agama">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="agama">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="agama">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="agamaQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="pkn" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="pkn">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="pkn">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="pkn">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="pknQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="indonesia" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="indonesia">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="indonesia">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="indonesia">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="indonesiaQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="matematika" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="matematika">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="matematika">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="matematika">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="matematikaQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="ipas" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="ipas">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="ipas">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="ipas">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="ipasQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="inggris" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="inggris">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="inggris">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="inggris">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="inggrisQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="seni" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="seni">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="seni">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="seni">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="seniQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="pjok" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="pjok">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="pjok">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="pjok">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="pjokQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="sunda" role="tabpanel">
+                                        <div class="row mb-3">
+                                            <div class="col-md-6">
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                                    <input type="text" class="form-control search-question" placeholder="Cari soal..." data-subject="sunda">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select filter-type" data-subject="sunda">
+                                                    <option value="">Semua Tipe</option>
+                                                    <option value="pg">Pilihan Ganda</option>
+                                                    <option value="essay">Uraian</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-success w-100 import-questions" data-subject="sunda">
+                                                    <i class="fas fa-file-import me-2"></i>Import Soal
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div id="sundaQuestions" class="questions-container">
+                                            <!-- Will be populated by JavaScript -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sessions Page -->
+                    <div id="sessionsPage" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Sesi Ujian</h2>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSessionModal">
+                                <i class="fas fa-plus-circle me-2"></i>Buat Sesi Baru
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="filterSubject">
+                                            <option value="">Semua Mata Pelajaran</option>
+                                            <option value="agama">Agama dan Budi Pekerti</option>
+                                            <option value="pkn">PKN</option>
+                                            <option value="indonesia">Bahasa Indonesia</option>
+                                            <option value="matematika">Matematika</option>
+                                            <option value="ipas">IPAS</option>
+                                            <option value="inggris">Bahasa Inggris</option>
+                                            <option value="seni">Seni Budaya</option>
+                                            <option value="pjok">PJOK</option>
+                                            <option value="sunda">Bahasa Sunda</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="filterStatus">
+                                            <option value="">Semua Status</option>
+                                            <option value="active">Aktif</option>
+                                            <option value="inactive">Tidak Aktif</option>
+                                            <option value="completed">Selesai</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="date" class="form-control" id="filterDate">
+                                    </div>
+                                </div>
+                                
+                                <div id="sessionsList">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Page -->
+                    <div id="resultsPage" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Hasil Ujian</h2>
+                            <div>
+                                <button class="btn btn-success me-2" id="exportResults">
+                                    <i class="fas fa-file-excel me-2"></i>Export Excel
+                                </button>
+                                <button class="btn btn-primary" id="refreshResults">
+                                    <i class="fas fa-sync-alt me-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="resultSubject">
+                                            <option value="">Pilih Mata Pelajaran</option>
+                                            <option value="agama">Agama dan Budi Pekerti</option>
+                                            <option value="pkn">PKN</option>
+                                            <option value="indonesia">Bahasa Indonesia</option>
+                                            <option value="matematika">Matematika</option>
+                                            <option value="ipas">IPAS</option>
+                                            <option value="inggris">Bahasa Inggris</option>
+                                            <option value="seni">Seni Budaya</option>
+                                            <option value="pjok">PJOK</option>
+                                            <option value="sunda">Bahasa Sunda</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="resultClass">
+                                            <option value="">Pilih Kelas</option>
+                                            <option value="1">Kelas 1</option>
+                                            <option value="2">Kelas 2</option>
+                                            <option value="3">Kelas 3</option>
+                                            <option value="4">Kelas 4</option>
+                                            <option value="5">Kelas 5</option>
+                                            <option value="6">Kelas 6</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="resultSession">
+                                            <option value="">Pilih Sesi</option>
+                                            <!-- Will be populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-primary w-100" id="filterResults">
+                                            <i class="fas fa-filter me-2"></i>Filter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Daftar Nilai</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>No</th>
+                                                        <th>Nama</th>
+                                                        <th>NIS</th>
+                                                        <th>Kelas</th>
+                                                        <th>Nilai PG</th>
+                                                        <th>Nilai Essay</th>
+                                                        <th>Nilai Akhir</th>
+                                                        <th>Aksi</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="resultsTable">
+                                                    <!-- Will be populated by JavaScript -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Statistik Nilai</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Nilai Tertinggi</label>
+                                            <h3 id="highestScore">0</h3>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Nilai Terendah</label>
+                                            <h3 id="lowestScore">0</h3>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Rata-rata</label>
+                                            <h3 id="averageScore">0</h3>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Jumlah Siswa</label>
+                                            <h3 id="totalStudentsResult">0</h3>
+                                        </div>
+                                        <div>
+                                            <canvas id="scoreChart" width="400" height="200"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reports Page -->
+                    <div id="reportsPage" class="page-content hidden">
+                        <h2 class="mb-4">Laporan</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Laporan Per Siswa</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Pilih Siswa</label>
+                                            <select class="form-select" id="reportStudent">
+                                                <option value="">-- Pilih Siswa --</option>
+                                                <!-- Will be populated by JavaScript -->
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary w-100" id="generateStudentReport">
+                                            <i class="fas fa-file-pdf me-2"></i>Generate Laporan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Laporan Per Kelas</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Pilih Kelas</label>
+                                            <select class="form-select" id="reportClass">
+                                                <option value="">-- Pilih Kelas --</option>
+                                                <option value="1">Kelas 1</option>
+                                                <option value="2">Kelas 2</option>
+                                                <option value="3">Kelas 3</option>
+                                                <option value="4">Kelas 4</option>
+                                                <option value="5">Kelas 5</option>
+                                                <option value="6">Kelas 6</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary w-100" id="generateClassReport">
+                                            <i class="fas fa-file-pdf me-2"></i>Generate Laporan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Laporan Per Mata Pelajaran</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Pilih Mata Pelajaran</label>
+                                            <select class="form-select" id="reportSubject">
+                                                <option value="">-- Pilih Mata Pelajaran --</option>
+                                                <option value="agama">Agama dan Budi Pekerti</option>
+                                                <option value="pkn">PKN</option>
+                                                <option value="indonesia">Bahasa Indonesia</option>
+                                                <option value="matematika">Matematika</option>
+                                                <option value="ipas">IPAS</option>
+                                                <option value="inggris">Bahasa Inggris</option>
+                                                <option value="seni">Seni Budaya</option>
+                                                <option value="pjok">PJOK</option>
+                                                <option value="sunda">Bahasa Sunda</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary w-100" id="generateSubjectReport">
+                                            <i class="fas fa-file-pdf me-2"></i>Generate Laporan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">Laporan Keseluruhan</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p>Generate laporan keseluruhan untuk semua kelas dan mata pelajaran.</p>
+                                        <button class="btn btn-primary w-100" id="generateAllReport">
+                                            <i class="fas fa-file-pdf me-2"></i>Generate Laporan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Riwayat Laporan</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Jenis Laporan</th>
+                                                <th>Parameter</th>
+                                                <th>Tanggal Generate</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="reportsTable">
+                                            <!-- Will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tokens Page -->
+                    <div id="tokensPage" class="page-content hidden">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Token Akses Siswa</h2>
+                            <button class="btn btn-primary" id="generateTokens">
+                                <i class="fas fa-sync-alt me-2"></i>Generate Token Baru
+                            </button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="tokenSubject">
+                                            <option value="">Pilih Mata Pelajaran</option>
+                                            <option value="agama">Agama dan Budi Pekerti</option>
+                                            <option value="pkn">PKN</option>
+                                            <option value="indonesia">Bahasa Indonesia</option>
+                                            <option value="matematika">Matematika</option>
+                                            <option value="ipas">IPAS</option>
+                                            <option value="inggris">Bahasa Inggris</option>
+                                            <option value="seni">Seni Budaya</option>
+                                            <option value="pjok">PJOK</option>
+                                            <option value="sunda">Bahasa Sunda</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="tokenClass">
+                                            <option value="">Pilih Kelas</option>
+                                            <option value="1">Kelas 1</option>
+                                            <option value="2">Kelas 2</option>
+                                            <option value="3">Kelas 3</option>
+                                            <option value="4">Kelas 4</option>
+                                            <option value="5">Kelas 5</option>
+                                            <option value="6">Kelas 6</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-success w-100" id="filterTokens">
+                                            <i class="fas fa-filter me-2"></i>Filter
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Token adalah kode unik yang digunakan siswa untuk masuk ke sesi ujian. Setiap siswa akan mendapatkan token yang berbeda untuk setiap sesi ujian.
+                                </div>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>No</th>
+                                                <th>Nama Siswa</th>
+                                                <th>NIS</th>
+                                                <th>Kelas</th>
+                                                <th>Mata Pelajaran</th>
+                                                <th>Token</th>
+                                                <th>Status</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tokensTable">
+                                            <!-- Will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div class="floating-button" id="fabButton">
+        <i class="fas fa-plus"></i>
+    </div>
+    
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addStudentModalLabel">Tambah Siswa Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addStudentForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="studentName" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="studentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="studentNIS" class="form-label">NIS</label>
+                                <input type="text" class="form-control" id="studentNIS" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="studentClass" class="form-label">Kelas</label>
+                                <select class="form-select" id="studentClass" required>
+                                    <option value="">-- Pilih Kelas --</option>
+                                    <option value="1">Kelas 1</option>
+                                    <option value="2">Kelas 2</option>
+                                    <option value="3">Kelas 3</option>
+                                    <option value="4">Kelas 4</option>
+                                    <option value="5">Kelas 5</option>
+                                    <option value="6">Kelas 6</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="studentToken" class="form-label">Token</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="studentToken" readonly>
+                                    <button class="btn btn-outline-secondary" type="button" id="generateToken">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="studentPassword" placeholder="Kosongkan untuk menggunakan NIS">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveStudent">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Question Modal -->
+    <div class="modal fade" id="addQuestionModal" tabindex="-1" aria-labelledby="addQuestionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addQuestionModalLabel">Tambah Soal Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addQuestionForm">
+                        <div class="mb-3">
+                            <label for="questionSubject" class="form-label">Mata Pelajaran</label>
+                            <select class="form-select" id="questionSubject" required>
+                                <option value="">-- Pilih Mata Pelajaran --</option>
+                                <option value="agama">Agama dan Budi Pekerti</option>
+                                <option value="pkn">PKN</option>
+                                <option value="indonesia">Bahasa Indonesia</option>
+                                <option value="matematika">Matematika</option>
+                                <option value="ipas">IPAS</option>
+                                <option value="inggris">Bahasa Inggris</option>
+                                <option value="seni">Seni Budaya</option>
+                                <option value="pjok">PJOK</option>
+                                <option value="sunda">Bahasa Sunda</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="questionType" class="form-label">Tipe Soal</label>
+                            <select class="form-select" id="questionType" required>
+                                <option value="">-- Pilih Tipe Soal --</option>
+                                <option value="pg">Pilihan Ganda</option>
+                                <option value="essay">Uraian</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="questionText" class="form-label">Soal</label>
+                            <textarea class="form-control" id="questionText" rows="3" required placeholder="Ketik atau paste soal di sini..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="questionImage" class="form-label">Gambar (Opsional)</label>
+                            <input type="file" class="form-control" id="questionImage" accept="image/*">
+                            <img id="imagePreview" class="image-preview" alt="Preview">
+                        </div>
+                        <div id="pgOptions" class="hidden">
+                            <div class="mb-3">
+                                <label class="form-label">Pilihan Jawaban</label>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-text">A</div>
+                                    <input type="text" class="form-control option-text" placeholder="Pilihan A">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input correct-answer" type="radio" name="correctAnswer" value="A">
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-text">B</div>
+                                    <input type="text" class="form-control option-text" placeholder="Pilihan B">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input correct-answer" type="radio" name="correctAnswer" value="B">
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-text">C</div>
+                                    <input type="text" class="form-control option-text" placeholder="Pilihan C">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input correct-answer" type="radio" name="correctAnswer" value="C">
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-text">D</div>
+                                    <input type="text" class="form-control option-text" placeholder="Pilihan D">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input correct-answer" type="radio" name="correctAnswer" value="D">
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2">
+                                    <div class="input-group-text">E</div>
+                                    <input type="text" class="form-control option-text" placeholder="Pilihan E">
+                                    <div class="input-group-text">
+                                        <input class="form-check-input correct-answer" type="radio" name="correctAnswer" value="E">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="essayAnswer" class="hidden">
+                            <div class="mb-3">
+                                <label for="essayKey" class="form-label">Kunci Jawaban (Opsional)</label>
+                                <textarea class="form-control" id="essayKey" rows="3" placeholder="Ketik kunci jawaban untuk pedoman penilaian..."></textarea>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="questionScore" class="form-label">Bobot Nilai</label>
+                            <input type="number" class="form-control" id="questionScore" min="1" max="100" value="1" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveQuestion">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Session Modal -->
+    <div class="modal fade" id="addSessionModal" tabindex="-1" aria-labelledby="addSessionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addSessionModalLabel">Buat Sesi Ujian Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSessionForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionName" class="form-label">Nama Sesi</label>
+                                <input type="text" class="form-control" id="sessionName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionSubject" class="form-label">Mata Pelajaran</label>
+                                <select class="form-select" id="sessionSubject" required>
+                                    <option value="">-- Pilih Mata Pelajaran --</option>
+                                    <option value="agama">Agama dan Budi Pekerti</option>
+                                    <option value="pkn">PKN</option>
+                                    <option value="indonesia">Bahasa Indonesia</option>
+                                    <option value="matematika">Matematika</option>
+                                    <option value="ipas">IPAS</option>
+                                    <option value="inggris">Bahasa Inggris</option>
+                                    <option value="seni">Seni Budaya</option>
+                                    <option value="pjok">PJOK</option>
+                                    <option value="sunda">Bahasa Sunda</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionDate" class="form-label">Tanggal Ujian</label>
+                                <input type="date" class="form-control" id="sessionDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionDuration" class="form-label">Durasi (Menit)</label>
+                                <input type="number" class="form-control" id="sessionDuration" min="5" max="180" value="60" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionStartTime" class="form-label">Waktu Mulai</label>
+                                <input type="time" class="form-control" id="sessionStartTime" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionEndTime" class="form-label">Waktu Selesai</label>
+                                <input type="time" class="form-control" id="sessionEndTime" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionClass" class="form-label">Kelas</label>
+                                <select class="form-select" id="sessionClass" multiple required>
+                                    <option value="1">Kelas 1</option>
+                                    <option value="2">Kelas 2</option>
+                                    <option value="3">Kelas 3</option>
+                                    <option value="4">Kelas 4</option>
+                                    <option value="5">Kelas 5</option>
+                                    <option value="6">Kelas 6</option>
+                                </select>
+                                <small class="form-text text-muted">Tahan Ctrl/Cmd untuk memilih lebih dari satu kelas</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="sessionQuestions" class="form-label">Jumlah Soal</label>
+                                <input type="number" class="form-control" id="sessionQuestions" min="1" max="100" value="10" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="randomizeQuestions" checked>
+                                <label class="form-check-label" for="randomizeQuestions">
+                                    Acak urutan soal untuk setiap siswa
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="randomizeOptions" checked>
+                                <label class="form-check-label" for="randomizeOptions">
+                                    Acak urutan pilihan jawaban untuk soal PG
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="showResult">
+                                <label class="form-check-label" for="showResult">
+                                    Tampilkan hasil setelah ujian selesai
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="saveSession">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- View Answer Modal -->
+    <div class="modal fade" id="viewAnswerModal" tabindex="-1" aria-labelledby="viewAnswerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewAnswerModalLabel">Jawaban Siswa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Siswa</label>
+                        <input type="text" class="form-control" id="answerStudentName" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">NIS</label>
+                        <input type="text" class="form-control" id="answerStudentNIS" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mata Pelajaran</label>
+                        <input type="text" class="form-control" id="answerSubject" readonly>
+                    </div>
+                    <div id="answersContainer">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary" id="saveEssayScores">Simpan Nilai Essay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        // Initialize Firebase (in a real implementation, you would use actual Firebase credentials)
+        // For this demo, we'll use localStorage to simulate a database
+        
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const mainApp = document.getElementById('mainApp');
+        const loginForm = document.getElementById('loginForm');
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const fabButton = document.getElementById('fabButton');
+        
+        // Login functionality
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (in a real app, this would be done securely)
+            if (username === 'admin' && password === 'admin123') {
+                loginPage.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                showToast('Login berhasil! Selamat datang, Admin.', 'success');
+                initializeApp();
+            } else {
+                showToast('Username atau password salah!', 'danger');
+            }
+        });
+        
+        // Toggle password visibility
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginPage.classList.remove('hidden');
+            mainApp.classList.add('hidden');
+            showToast('Anda telah keluar dari sistem.', 'info');
+        });
+        
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+        
+        // Navigation functionality
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all page contents
+                pageContents.forEach(page => page.classList.add('hidden'));
+                
+                // Show the selected page
+                const pageName = this.getAttribute('data-page');
+                document.getElementById(pageName + 'Page').classList.remove('hidden');
+                
+                // Close mobile menu if open
+                sidebar.classList.remove('active');
+                
+                // Initialize page-specific content
+                initializePage(pageName);
+            });
+        });
+        
+        // Initialize app
+        function initializeApp() {
+            // Initialize dashboard
+            updateDashboardStats();
+            loadRecentSessions();
+            loadSubjectList();
+            
+            // Initialize students
+            loadStudents();
+            
+            // Initialize questions
+            loadQuestions();
+            
+            // Initialize sessions
+            loadSessions();
+            
+            // Initialize results
+            loadResults();
+            
+            // Initialize reports
+            loadReports();
+            
+            // Initialize tokens
+            loadTokens();
+        }
+        
+        // Initialize page-specific content
+        function initializePage(pageName) {
+            switch(pageName) {
+                case 'dashboard':
+                    updateDashboardStats();
+                    loadRecentSessions();
+                    loadSubjectList();
+                    break;
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'questions':
+                    loadQuestions();
+                    break;
+                case 'sessions':
+                    loadSessions();
+                    break;
+                case 'results':
+                    loadResults();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+                case 'tokens':
+                    loadTokens();
+                    break;
+            }
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const toastHtml = `
+                <div id="${toastId}" class="toast align-items-center text-white bg-${type === 'info' ? 'primary' : type}" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+            
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement);
+            toast.show();
+            
+            // Remove toast element after it's hidden
+            toastElement.addEventListener('hidden.bs.toast', function() {
+                toastElement.remove();
+            });
+        }
+        
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            // In a real app, these would be fetched from the database
+            document.getElementById('totalStudents').textContent = Math.floor(Math.random() * 200) + 100;
+            document.getElementById('totalQuestions').textContent = Math.floor(Math.random() * 500) + 200;
+            document.getElementById('activeSessions').textContent = Math.floor(Math.random() * 5) + 1;
+            document.getElementById('completedExams').textContent = Math.floor(Math.random() * 50) + 20;
+        }
+        
+        // Load recent sessions
+        function loadRecentSessions() {
+            const recentSessions = document.getElementById('recentSessions');
+            
+            // In a real app, this would be fetched from the database
+            const sessions = [
+                { name: 'Ujian Matematika Kelas 5', subject: 'Matematika', date: '2023-06-15', status: 'active' },
+                { name: 'Ujian Bahasa Indonesia Kelas 4', subject: 'Bahasa Indonesia', date: '2023-06-14', status: 'completed' },
+                { name: 'Ujian IPAS Kelas 6', subject: 'IPAS', date: '2023-06-13', status: 'completed' },
+                { name: 'Ujian PKN Kelas 3', subject: 'PKN', date: '2023-06-12', status: 'inactive' }
+            ];
+            
+            let html = '';
+            sessions.forEach(session => {
+                const statusClass = session.status === 'active' ? 'status-active' : 
+                                   session.status === 'completed' ? 'status-completed' : 'status-inactive';
+                const statusText = session.status === 'active' ? 'Aktif' : 
+                                  session.status === 'completed' ? 'Selesai' : 'Tidak Aktif';
+                
+                html += `
+                    <div class="session-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6>${session.name}</h6>
+                                <small class="text-muted">${session.subject} - ${session.date}</small>
+                            </div>
+                            <span class="session-status ${statusClass}">${statusText}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            recentSessions.innerHTML = html;
+        }
+        
+        // Load subject list
+        function loadSubjectList() {
+            const subjectList = document.getElementById('subjectList');
+            
+            const subjects = [
+                { name: 'Agama dan Budi Pekerti', color: '#4361ee' },
+                { name: 'PKN', color: '#3f37c9' },
+                { name: 'Bahasa Indonesia', color: '#f72585' },
+                { name: 'Matematika', color: '#06ffa5' },
+                { name: 'IPAS', color: '#ffbe0b' },
+                { name: 'Bahasa Inggris', color: '#00b4d8' },
+                { name: 'Seni Budaya', color: '#7209b7' },
+                { name: 'PJOK', color: '#f72585' },
+                { name: 'Bahasa Sunda', color: '#4cc9f0' }
+            ];
+            
+            let html = '';
+            subjects.forEach(subject => {
+                html += `<span class="subject-badge" style="background-color: ${subject.color}20; color: ${subject.color};">${subject.name}</span>`;
+            });
+            
+            subjectList.innerHTML = html;
+        }
+        
+        // Load students
+        function loadStudents() {
+            const studentsTable = document.getElementById('studentsTable');
+            
+            // In a real app, this would be fetched from the database
+            const students = [
+                { id: 1, name: 'Ahmad Rizki', nis: '2023001', class: '5', token: 'ABC123' },
+                { id: 2, name: 'Siti Nurhaliza', nis: '2023002', class: '5', token: 'DEF456' },
+                { id: 3, name: 'Budi Santoso', nis: '2023003', class: '4', token: 'GHI789' },
+                { id: 4, name: 'Dewi Lestari', nis: '2023004', class: '4', token: 'JKL012' },
+                { id: 5, name: 'Eko Prasetyo', nis: '2023005', class: '6', token: 'MNO345' }
+            ];
+            
+            let html = '';
+            students.forEach((student, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${student.name}</td>
+                        <td>${student.nis}</td>
+                        <td>Kelas ${student.class}</td>
+                        <td><span class="token-display">${student.token}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" onclick="editStudent(${student.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            studentsTable.innerHTML = html;
+        }
+        
+        // Load questions
+        function loadQuestions() {
+            const subjects = ['agama', 'pkn', 'indonesia', 'matematika', 'ipas', 'inggris', 'seni', 'pjok', 'sunda'];
+            
+            subjects.forEach(subject => {
+                const container = document.getElementById(subject + 'Questions');
+                
+                // In a real app, this would be fetched from the database
+                const questions = [
+                    { id: 1, type: 'pg', text: 'Berikut ini adalah contoh soal pilihan ganda untuk ' + subject, options: ['A', 'B', 'C', 'D', 'E'], correct: 'A' },
+                    { id: 2, type: 'essay', text: 'Berikut ini adalah contoh soal uraian untuk ' + subject },
+                    { id: 3, type: 'pg', text: 'Contoh soal pilihan ganda kedua untuk ' + subject, options: ['A', 'B', 'C', 'D', 'E'], correct: 'C' }
+                ];
+                
+                let html = '';
+                questions.forEach(question => {
+                    const typeClass = question.type === 'pg' ? 'pg-type' : 'essay-type';
+                    const typeText = question.type === 'pg' ? 'Pilihan Ganda' : 'Uraian';
+                    
+                    html += `
+                        <div class="question-item">
+                            <span class="question-type ${typeClass}">${typeText}</span>
+                            <p>${question.text}</p>
+                            ${question.type === 'pg' ? 
+                                `<div class="row">
+                                    ${question.options.map((option, index) => 
+                                        `<div class="col-md-6 mb-2">${option}. ${option === question.correct ? '<strong>' : ''}Pilihan ${option}${option === question.correct ? ' (Jawaban Benar)</strong>' : ''}</div>`
+                                    ).join('')}
+                                </div>` : 
+                                ''
+                            }
+                            <div class="mt-3">
+                                <button class="btn btn-sm btn-primary me-1" onclick="editQuestion(${question.id}, '${subject}')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteQuestion(${question.id}, '${subject}')">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                container.innerHTML = html;
+            });
+        }
+        
+        // Load sessions
+        function loadSessions() {
+            const sessionsList = document.getElementById('sessionsList');
+            
+            // In a real app, this would be fetched from the database
+            const sessions = [
+                { 
+                    id: 1, 
+                    name: 'Ujian Matematika Kelas 5', 
+                    subject: 'Matematika', 
+                    date: '2023-06-15', 
+                    startTime: '08:00', 
+                    endTime: '09:30', 
+                    duration: 90, 
+                    classes: ['5'], 
+                    questions: 10, 
+                    status: 'active',
+                    participants: 25,
+                    completed: 10
+                },
+                { 
+                    id: 2, 
+                    name: 'Ujian Bahasa Indonesia Kelas 4', 
+                    subject: 'Bahasa Indonesia', 
+                    date: '2023-06-14', 
+                    startTime: '10:00', 
+                    endTime: '11:30', 
+                    duration: 90, 
+                    classes: ['4'], 
+                    questions: 15, 
+                    status: 'completed',
+                    participants: 30,
+                    completed: 30
+                },
+                { 
+                    id: 3, 
+                    name: 'Ujian IPAS Kelas 6', 
+                    subject: 'IPAS', 
+                    date: '2023-06-13', 
+                    startTime: '13:00', 
+                    endTime: '14:30', 
+                    duration: 90, 
+                    classes: ['6'], 
+                    questions: 20, 
+                    status: 'completed',
+                    participants: 28,
+                    completed: 28
+                },
+                { 
+                    id: 4, 
+                    name: 'Ujian PKN Kelas 3', 
+                    subject: 'PKN', 
+                    date: '2023-06-12', 
+                    startTime: '08:00', 
+                    endTime: '09:00', 
+                    duration: 60, 
+                    classes: ['3'], 
+                    questions: 10, 
+                    status: 'inactive',
+                    participants: 0,
+                    completed: 0
+                }
+            ];
+            
+            let html = '';
+            sessions.forEach(session => {
+                const statusClass = session.status === 'active' ? 'status-active' : 
+                                   session.status === 'completed' ? 'status-completed' : 'status-inactive';
+                const statusText = session.status === 'active' ? 'Aktif' : 
+                                  session.status === 'completed' ? 'Selesai' : 'Tidak Aktif';
+                
+                const progress = session.participants > 0 ? (session.completed / session.participants * 100).toFixed(0) : 0;
+                
+                html += `
+                    <div class="session-card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5>${session.name}</h5>
+                                <p class="mb-1"><strong>Mata Pelajaran:</strong> ${session.subject}</p>
+                                <p class="mb-1"><strong>Tanggal:</strong> ${session.date}</p>
+                                <p class="mb-1"><strong>Waktu:</strong> ${session.startTime} - ${session.endTime} (${session.duration} menit)</p>
+                                <p class="mb-1"><strong>Kelas:</strong> ${session.classes.map(c => 'Kelas ' + c).join(', ')}</p>
+                                <p class="mb-1"><strong>Jumlah Soal:</strong> ${session.questions}</p>
+                                <p class="mb-1"><strong>Peserta:</strong> ${session.completed}/${session.participants}</p>
+                                <div class="progress mt-2" style="height: 10px;">
+                                    <div class="progress-bar" role="progressbar" style="width: ${progress}%; background-color: var(--primary-color);" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100">${progress}%</div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="session-status ${statusClass}">${statusText}</span>
+                                <div class="mt-3">
+                                    ${session.status === 'active' ? 
+                                        `<button class="btn btn-sm btn-warning me-1" onclick="endSession(${session.id})">
+                                            <i class="fas fa-stop"></i> Akhiri
+                                        </button>` : 
+                                        session.status === 'inactive' ? 
+                                        `<button class="btn btn-sm btn-success me-1" onclick="startSession(${session.id})">
+                                            <i class="fas fa-play"></i> Mulai
+                                        </button>` : 
+                                        ''
+                                    }
+                                    <button class="btn btn-sm btn-primary me-1" onclick="viewSession(${session.id})">
+                                        <i class="fas fa-eye"></i> Lihat
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteSession(${session.id})">
+                                        <i class="fas fa-trash"></i> Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            sessionsList.innerHTML = html;
+        }
+        
+        // Load results
+        function loadResults() {
+            const resultsTable = document.getElementById('resultsTable');
+            
+            // In a real app, this would be fetched from the database
+            const results = [
+                { id: 1, name: 'Ahmad Rizki', nis: '2023001', class: '5', pgScore: 85, essayScore: 78, finalScore: 82 },
+                { id: 2, name: 'Siti Nurhaliza', nis: '2023002', class: '5', pgScore: 90, essayScore: 85, finalScore: 88 },
+                { id: 3, name: 'Budi Santoso', nis: '2023003', class: '4', pgScore: 75, essayScore: 70, finalScore: 73 },
+                { id: 4, name: 'Dewi Lestari', nis: '2023004', class: '4', pgScore: 95, essayScore: 90, finalScore: 93 },
+                { id: 5, name: 'Eko Prasetyo', nis: '2023005', class: '6', pgScore: 80, essayScore: 75, finalScore: 78 }
+            ];
+            
+            let html = '';
+            results.forEach((result, index) => {
+                const scoreClass = result.finalScore >= 90 ? 'score-excellent' : 
+                                  result.finalScore >= 75 ? 'score-good' : 
+                                  result.finalScore >= 60 ? 'score-average' : 'score-poor';
+                
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${result.name}</td>
+                        <td>${result.nis}</td>
+                        <td>Kelas ${result.class}</td>
+                        <td>${result.pgScore}</td>
+                        <td>${result.essayScore}</td>
+                        <td><span class="badge ${scoreClass}">${result.finalScore}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" onclick="viewAnswer(${result.id})">
+                                <i class="fas fa-eye"></i> Lihat
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="printResult(${result.id})">
+                                <i class="fas fa-print"></i> Cetak
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            resultsTable.innerHTML = html;
+            
+            // Update statistics
+            const scores = results.map(r => r.finalScore);
+            const highest = Math.max(...scores);
+            const lowest = Math.min(...scores);
+            const average = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+            
+            document.getElementById('highestScore').textContent = highest;
+            document.getElementById('lowestScore').textContent = lowest;
+            document.getElementById('averageScore').textContent = average;
+            document.getElementById('totalStudentsResult').textContent = results.length;
+            
+            // Create score chart
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['< 60', '60-74', '75-89', '≥ 90'],
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: [
+                            scores.filter(s => s < 60).length,
+                            scores.filter(s => s >= 60 && s < 75).length,
+                            scores.filter(s => s >= 75 && s < 90).length,
+                            scores.filter(s => s >= 90).length
+                        ],
+                        backgroundColor: [
+                            'rgba(108, 117, 125, 0.7)',
+                            'rgba(247, 37, 133, 0.7)',
+                            'rgba(255, 190, 11, 0.7)',
+                            'rgba(6, 255, 165, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(108, 117, 125, 1)',
+                            'rgba(247, 37, 133, 1)',
+                            'rgba(255, 190, 11, 1)',
+                            'rgba(6, 255, 165, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load reports
+        function loadReports() {
+            const reportsTable = document.getElementById('reportsTable');
+            
+            // In a real app, this would be fetched from the database
+            const reports = [
+                { id: 1, type: 'Per Siswa', parameter: 'Ahmad Rizki', date: '2023-06-15 10:30:00' },
+                { id: 2, type: 'Per Kelas', parameter: 'Kelas 5', date: '2023-06-15 09:15:00' },
+                { id: 3, type: 'Per Mata Pelajaran', parameter: 'Matematika', date: '2023-06-14 14:20:00' },
+                { id: 4, type: 'Keseluruhan', parameter: 'Semua Kelas dan Mata Pelajaran', date: '2023-06-14 11:45:00' }
+            ];
+            
+            let html = '';
+            reports.forEach((report, index) => {
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${report.type}</td>
+                        <td>${report.parameter}</td>
+                        <td>${report.date}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" onclick="downloadReport(${report.id})">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteReport(${report.id})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            reportsTable.innerHTML = html;
+        }
+        
+        // Load tokens
+        function loadTokens() {
+            const tokensTable = document.getElementById('tokensTable');
+            
+            // In a real app, this would be fetched from the database
+            const tokens = [
+                { id: 1, name: 'Ahmad Rizki', nis: '2023001', class: '5', subject: 'Matematika', token: 'ABC123', status: 'active' },
+                { id: 2, name: 'Siti Nurhaliza', nis: '2023002', class: '5', subject: 'Matematika', token: 'DEF456', status: 'active' },
+                { id: 3, name: 'Budi Santoso', nis: '2023003', class: '4', subject: 'Bahasa Indonesia', token: 'GHI789', status: 'inactive' },
+                { id: 4, name: 'Dewi Lestari', nis: '2023004', class: '4', subject: 'Bahasa Indonesia', token: 'JKL012', status: 'inactive' },
+                { id: 5, name: 'Eko Prasetyo', nis: '2023005', class: '6', subject: 'IPAS', token: 'MNO345', status: 'used' }
+            ];
+            
+            let html = '';
+            tokens.forEach((token, index) => {
+                const statusClass = token.status === 'active' ? 'status-active' : 
+                                   token.status === 'used' ? 'status-completed' : 'status-inactive';
+                const statusText = token.status === 'active' ? 'Aktif' : 
+                                  token.status === 'used' ? 'Digunakan' : 'Tidak Aktif';
+                
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${token.name}</td>
+                        <td>${token.nis}</td>
+                        <td>Kelas ${token.class}</td>
+                        <td>${token.subject}</td>
+                        <td><span class="token-display">${token.token}</span></td>
+                        <td><span class="session-status ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-primary me-1" onclick="regenerateToken(${token.id})">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="revokeToken(${token.id})">
+                                <i class="fas fa-ban"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tokensTable.innerHTML = html;
+        }
+        
+        // Question type change handler
+        document.getElementById('questionType').addEventListener('change', function() {
+            const pgOptions = document.getElementById('pgOptions');
+            const essayAnswer = document.getElementById('essayAnswer');
+            
+            if (this.value === 'pg') {
+                pgOptions.classList.remove('hidden');
+                essayAnswer.classList.add('hidden');
+            } else if (this.value === 'essay') {
+                pgOptions.classList.add('hidden');
+                essayAnswer.classList.remove('hidden');
+            } else {
+                pgOptions.classList.add('hidden');
+                essayAnswer.classList.add('hidden');
+            }
+        });
+        
+        // Image preview handler
+        document.getElementById('questionImage').addEventListener('change', function() {
+            const imagePreview = document.getElementById('imagePreview');
+            
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                
+                reader.readAsDataURL(this.files[0]);
+            } else {
+                imagePreview.style.display = 'none';
+            }
+        });
+        
+        // Generate token handler
+        document.getElementById('generateToken').addEventListener('click', function() {
+            const token = Math.random().toString(36).substring(2, 8).toUpperCase();
+            document.getElementById('studentToken').value = token;
+        });
+        
+        // Save student handler
+        document.getElementById('saveStudent').addEventListener('click', function() {
+            // In a real app, this would save to the database
+            showToast('Data siswa berhasil disimpan!', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('addStudentModal')).hide();
+            loadStudents();
+        });
+        
+        // Save question handler
+        document.getElementById('saveQuestion').addEventListener('click', function() {
+            // In a real app, this would save to the database
+            showToast('Soal berhasil disimpan!', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('addQuestionModal')).hide();
+            loadQuestions();
+        });
+        
+        // Save session handler
+        document.getElementById('saveSession').addEventListener('click', function() {
+            // In a real app, this would save to the database
+            showToast('Sesi ujian berhasil dibuat!', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('addSessionModal')).hide();
+            loadSessions();
+        });
+        
+        // Save essay scores handler
+        document.getElementById('saveEssayScores').addEventListener('click', function() {
+            // In a real app, this would save to the database
+            showToast('Nilai essay berhasil disimpan!', 'success');
+            bootstrap.Modal.getInstance(document.getElementById('viewAnswerModal')).hide();
+            loadResults();
+        });
+        
+        // Filter results handler
+        document.getElementById('filterResults').addEventListener('click', function() {
+            // In a real app, this would filter the results based on the selected criteria
+            showToast('Filter diterapkan!', 'info');
+            loadResults();
+        });
+        
+        // Filter tokens handler
+        document.getElementById('filterTokens').addEventListener('click', function() {
+            // In a real app, this would filter the tokens based on the selected criteria
+            showToast('Filter diterapkan!', 'info');
+            loadTokens();
+        });
+        
+        // Generate tokens handler
+        document.getElementById('generateTokens').addEventListener('click', function() {
+            // In a real app, this would generate new tokens for the selected criteria
+            showToast('Token baru berhasil dibuat!', 'success');
+            loadTokens();
+        });
+        
+        // Export students handler
+        document.getElementById('exportStudents').addEventListener('click', function() {
+            // In a real app, this would export the students data to Excel
+            showToast('Data siswa berhasil diekspor!', 'success');
+        });
+        
+        // Export results handler
+        document.getElementById('exportResults').addEventListener('click', function() {
+            // In a real app, this would export the results data to Excel
+            showToast('Hasil ujian berhasil diekspor!', 'success');
+        });
+        
+        // Refresh results handler
+        document.getElementById('refreshResults').addEventListener('click', function() {
+            // In a real app, this would refresh the results data
+            showToast('Data hasil ujian diperbarui!', 'info');
+            loadResults();
+        });
+        
+        // Generate report handlers
+        document.getElementById('generateStudentReport').addEventListener('click', function() {
+            const student = document.getElementById('reportStudent').value;
+            if (student) {
+                // In a real app, this would generate a PDF report for the selected student
+                showToast('Laporan siswa berhasil dibuat!', 'success');
+                loadReports();
+            } else {
+                showToast('Silakan pilih siswa terlebih dahulu!', 'warning');
+            }
+        });
+        
+        document.getElementById('generateClassReport').addEventListener('click', function() {
+            const classValue = document.getElementById('reportClass').value;
+            if (classValue) {
+                // In a real app, this would generate a PDF report for the selected class
+                showToast('Laporan kelas berhasil dibuat!', 'success');
+                loadReports();
+            } else {
+                showToast('Silakan pilih kelas terlebih dahulu!', 'warning');
+            }
+        });
+        
+        document.getElementById('generateSubjectReport').addEventListener('click', function() {
+            const subject = document.getElementById('reportSubject').value;
+            if (subject) {
+                // In a real app, this would generate a PDF report for the selected subject
+                showToast('Laporan mata pelajaran berhasil dibuat!', 'success');
+                loadReports();
+            } else {
+                showToast('Silakan pilih mata pelajaran terlebih dahulu!', 'warning');
+            }
+        });
+        
+        document.getElementById('generateAllReport').addEventListener('click', function() {
+            // In a real app, this would generate a PDF report for all classes and subjects
+            showToast('Laporan keseluruhan berhasil dibuat!', 'success');
+            loadReports();
+        });
+        
+        // Placeholder functions for actions
+        function editStudent(id) {
+            // In a real app, this would open a modal to edit the student
+            showToast('Fitur edit siswa akan segera tersedia!', 'info');
+        }
+        
+        function deleteStudent(id) {
+            // In a real app, this would delete the student from the database
+            if (confirm('Apakah Anda yakin ingin menghapus data siswa ini?')) {
+                showToast('Data siswa berhasil dihapus!', 'success');
+                loadStudents();
+            }
+        }
+        
+        function editQuestion(id, subject) {
+            // In a real app, this would open a modal to edit the question
+            showToast('Fitur edit soal akan segera tersedia!', 'info');
+        }
+        
+        function deleteQuestion(id, subject) {
+            // In a real app, this would delete the question from the database
+            if (confirm('Apakah Anda yakin ingin menghapus soal ini?')) {
+                showToast('Soal berhasil dihapus!', 'success');
+                loadQuestions();
+            }
+        }
+        
+        function startSession(id) {
+            // In a real app, this would start the session
+            showToast('Sesi ujian dimulai!', 'success');
+            loadSessions();
+        }
+        
+        function endSession(id) {
+            // In a real app, this would end the session
+            if (confirm('Apakah Anda yakin ingin mengakhiri sesi ujian ini?')) {
+                showToast('Sesi ujian diakhiri!', 'success');
+                loadSessions();
+            }
+        }
+        
+        function viewSession(id) {
+            // In a real app, this would show session details
+            showToast('Fitur lihat sesi akan segera tersedia!', 'info');
+        }
+        
+        function deleteSession(id) {
+            // In a real app, this would delete the session from the database
+            if (confirm('Apakah Anda yakin ingin menghapus sesi ujian ini?')) {
+                showToast('Sesi ujian berhasil dihapus!', 'success');
+                loadSessions();
+            }
+        }
+        
+        function viewAnswer(id) {
+            // In a real app, this would open a modal to view the student's answers
+            const modal = new bootstrap.Modal(document.getElementById('viewAnswerModal'));
+            modal.show();
+            
+            // In a real app, this would load the student's answers
+            document.getElementById('answerStudentName').value = 'Ahmad Rizki';
+            document.getElementById('answerStudentNIS').value = '2023001';
+            document.getElementById('answerSubject').value = 'Matematika';
+            
+            // Sample answers
+            const answersContainer = document.getElementById('answersContainer');
+            let html = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                html += `
+                    <div class="question-item mb-3">
+                        <h6>Soal ${i}</h6>
+                        <p>Ini adalah contoh soal nomor ${i}.</p>
+                        <p><strong>Jawaban:</strong> ${i % 2 === 0 ? 'Pilihan ' + String.fromCharCode(65 + (i % 5)) : 'Ini adalah jawaban uraian untuk soal nomor ' + i + '.'}</p>
+                        ${i % 2 === 1 ? 
+                            `<div class="mb-3">
+                                <label class="form-label">Nilai Essay:</label>
+                                <input type="number" class="form-control" min="0" max="100" value="${70 + i * 2}">
+                            </div>` : 
+                            ''
+                        }
+                    </div>
+                `;
+            }
+            
+            answersContainer.innerHTML = html;
+        }
+        
+        function printResult(id) {
+            // In a real app, this would print the student's result
+            showToast('Cetak hasil ujian akan segera tersedia!', 'info');
+        }
+        
+        function downloadReport(id) {
+            // In a real app, this would download the report
+            showToast('Mengunduh laporan...', 'info');
+        }
+        
+        function deleteReport(id) {
+            // In a real app, this would delete the report
+            if (confirm('Apakah Anda yakin ingin menghapus laporan ini?')) {
+                showToast('Laporan berhasil dihapus!', 'success');
+                loadReports();
+            }
+        }
+        
+        function regenerateToken(id) {
+            // In a real app, this would regenerate the token
+            showToast('Token berhasil dibuat ulang!', 'success');
+            loadTokens();
+        }
+        
+        function revokeToken(id) {
+            // In a real app, this would revoke the token
+            if (confirm('Apakah Anda yakin ingin mencabut token ini?')) {
+                showToast('Token berhasil dicabut!', 'success');
+                loadTokens();
+            }
+        }
+        
+        // FAB button functionality
+        fabButton.addEventListener('click', function() {
+            // Get the current active page
+            const activePage = document.querySelector('.page-content:not(.hidden)').id;
+            
+            // Open the appropriate modal based on the active page
+            switch(activePage) {
+                case 'studentsPage':
+                    const studentModal = new bootstrap.Modal(document.getElementById('addStudentModal'));
+                    studentModal.show();
+                    break;
+                case 'questionsPage':
+                    const questionModal = new bootstrap.Modal(document.getElementById('addQuestionModal'));
+                    questionModal.show();
+                    break;
+                case 'sessionsPage':
+                    const sessionModal = new bootstrap.Modal(document.getElementById('addSessionModal'));
+                    sessionModal.show();
+                    break;
+                default:
+                    showToast('Tidak ada aksi yang tersedia untuk halaman ini!', 'info');
+            }
+        });
+        
+        // Search functionality
+        document.getElementById('searchStudent').addEventListener('input', function() {
+            // In a real app, this would filter the students table
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#studentsTable tr');
+            
+            rows.forEach(row => {
+                const name = row.querySelector('td:nth-child(2)')?.textContent.toLowerCase();
+                const nis = row.querySelector('td:nth-child(3)')?.textContent.toLowerCase();
+                
+                if (name && nis) {
+                    row.style.display = (name.includes(searchTerm) || nis.includes(searchTerm)) ? '' : 'none';
+                }
+            });
+        });
+        
+        // Filter class functionality
+        document.getElementById('filterClass').addEventListener('change', function() {
+            // In a real app, this would filter the students table by class
+            const classValue = this.value;
+            const rows = document.querySelectorAll('#studentsTable tr');
+            
+            rows.forEach(row => {
+                const classCell = row.querySelector('td:nth-child(4)')?.textContent;
+                
+                if (classCell) {
+                    row.style.display = (classValue === '' || classCell.includes('Kelas ' + classValue)) ? '' : 'none';
+                }
+            });
+        });
+        
+        // Search questions functionality
+        document.querySelectorAll('.search-question').forEach(input => {
+            input.addEventListener('input', function() {
+                const subject = this.getAttribute('data-subject');
+                const searchTerm = this.value.toLowerCase();
+                const questions = document.querySelectorAll(`#${subject}Questions .question-item`);
+                
+                questions.forEach(question => {
+                    const text = question.querySelector('p')?.textContent.toLowerCase();
+                    
+                    if (text) {
+                        question.style.display = text.includes(searchTerm) ? '' : 'none';
+                    }
+                });
+            });
+        });
+        
+        // Filter question type functionality
+        document.querySelectorAll('.filter-type').forEach(select => {
+            select.addEventListener('change', function() {
+                const subject = this.getAttribute('data-subject');
+                const typeValue = this.value;
+                const questions = document.querySelectorAll(`#${subject}Questions .question-item`);
+                
+                questions.forEach(question => {
+                    const typeElement = question.querySelector('.question-type');
+                    
+                    if (typeElement) {
+                        const type = typeElement.classList.contains('pg-type') ? 'pg' : 'essay';
+                        question.style.display = (typeValue === '' || type === typeValue) ? '' : 'none';
+                    }
+                });
+            });
+        });
+        
+        // Import questions functionality
+        document.querySelectorAll('.import-questions').forEach(button => {
+            button.addEventListener('click', function() {
+                const subject = this.getAttribute('data-subject');
+                // In a real app, this would open a file dialog to import questions
+                showToast(`Fitur import soal ${subject} akan segera tersedia!`, 'info');
+            });
+        });
+        
+        // Filter sessions functionality
+        document.getElementById('filterSubject').addEventListener('change', filterSessions);
+        document.getElementById('filterStatus').addEventListener('change', filterSessions);
+        document.getElementById('filterDate').addEventListener('change', filterSessions);
+        
+        function filterSessions() {
+            const subject = document.getElementById('filterSubject').value;
+            const status = document.getElementById('filterStatus').value;
+            const date = document.getElementById('filterDate').value;
+            
+            // In a real app, this would filter the sessions based on the selected criteria
+            showToast('Filter sesi diterapkan!', 'info');
+            loadSessions();
+        }
+        
+        // Set today's date as default for session date
+        document.getElementById('sessionDate').valueAsDate = new Date();
+        
+        // Generate initial token for student form
+        document.getElementById('generateToken').click();
+    </script>
+</body>
+</html>
